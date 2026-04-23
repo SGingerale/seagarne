@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>seagarne / post</title>
+  <link rel="stylesheet" href="./styles/post.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>seagarne / post</h1>
+    <p class="muted">短文投稿用の管理画面。ログイン後に画像つき投稿できる。</p>
+
+    <section class="panel hidden" id="authPanel">
+      <h2>ログイン</h2>
+      <div class="stack">
+        <label>
+          <div class="muted">メールアドレス</div>
+          <input type="email" id="emailInput" placeholder="you@example.com" autocomplete="email" />
+        </label>
+
+        <div class="row">
+          <button id="sendOtpBtn">認証コードを送る</button>
+        </div>
+
+        <label>
+          <div class="muted">認証コード</div>
+          <input type="text" id="otpInput" placeholder="メールに届いた6桁コード" inputmode="numeric" />
+        </label>
+
+        <div class="row">
+          <button id="verifyOtpBtn">ログインする</button>
+        </div>
+
+        <div id="authStatus" class="status"></div>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="sessionPanel">
+      <div class="row between">
+        <div>
+          <h2>ログイン中</h2>
+          <div class="muted small" id="sessionInfo"></div>
+        </div>
+        <button class="secondary" id="logoutBtn">ログアウト</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="composerPanel">
+      <h2>新規投稿</h2>
+      <div class="stack">
+        <label>
+          <div class="muted">本文</div>
+          <textarea id="textInput" maxlength="500" placeholder="いまの断片を書く"></textarea>
+        </label>
+
+        <div class="muted small"><span id="textCount">0</span> / 500</div>
+
+        <label>
+          <div class="muted">画像（最大4枚）</div>
+          <input type="file" id="imageInput" accept="image/*" multiple />
+        </label>
+
+        <div class="muted small">
+          画像はブラウザ側で webp に圧縮してからアップロードする。
+        </div>
+
+        <div id="previewGrid" class="preview-grid"></div>
+
+        <div class="row">
+          <button id="submitBtn">投稿する</button>
+          <button class="secondary" id="resetBtn" type="button">入力をリセット</button>
+        </div>
+
+        <div id="postStatus" class="status"></div>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="recentPanel">
+      <div class="row between">
+        <h2>最近の投稿</h2>
+        <button class="secondary" id="reloadRecentBtn">再読み込み</button>
+      </div>
+      <div id="recentList" class="recent-list"></div>
+    </section>
+  </div>
+
+  <script type="module" src="./scripts/post.js"></script>
+</body>
+</html>
